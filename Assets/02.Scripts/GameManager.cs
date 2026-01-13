@@ -15,23 +15,15 @@ namespace Chapter.Singleton
             _sessionStartTime = DateTime.Now;
             Debug.Log("Game session start @: " + DateTime.Now);
         }
-
-        // Update is called once per frame
-        void Update()
-        {
-        }
-
+        
         void OnApplicationQuit()
         {
             _sessionEndTime = DateTime.Now;
 
-            TimeSpan timeDifference =
-                _sessionEndTime.Subtract(_sessionStartTime);
+            TimeSpan timeDifference = _sessionEndTime.Subtract(_sessionStartTime);
 
-            Debug.Log(
-                "Game session ended @: " + DateTime.Now);
-            Debug.Log(
-                "Game session lasted: " + timeDifference);
+            Debug.Log("Game session ended @: " + DateTime.Now);
+            Debug.Log("Game session lasted: " + timeDifference);
         }
 
         void OnGUI()
